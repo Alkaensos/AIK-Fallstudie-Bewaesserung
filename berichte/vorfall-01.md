@@ -55,7 +55,7 @@ Der Auszug enthält nur Befehle an Ventil (V1). Er enthält keine Wetterangaben,
 | S2 | C1 hat sich **so verhalten, wie das System beschrieben ist**. Ein Gerätefehler ist nicht erkennbar. | C1 verarbeitet laut Systembeschreibung keine Wetterdaten. Er läuft deshalb auch nach Regen. |
 | S3 | An den beobachteten Düsen ist **tatsächlich Wasser ausgetreten**. | Das Protokoll belegt nur den Befehl. Der Austritt ist durch die Beobachtung um 18:03 Uhr belegt, aber nur für die gesehenen Düsen. |
 | S4 | Im Auszug ist **kein manueller Eingriff** protokolliert. | Beide Befehle sind als «AUTOMATISCH» erfasst. Ob der Auszug alle Einträge des Abends enthält, geht aus der Quelle nicht hervor. |
-| S5 | Die Bewässerung erfolgte auf Töpfe, die **bereits Wasser von oben erhalten hatten**. | Regen bis 17:45 Uhr und stehendes Wasser um 17:55 Uhr, kurz vor dem Lauf. |
+| S5 | Die Bewässerung erfolgte auf Töpfe, von denen **zumindest mehrere bereits Wasser vom Regen erhalten hatten**. | Regen bis 17:45 Uhr und stehendes Wasser auf mehreren Topfoberflächen um 17:55 Uhr, kurz vor dem Lauf. |
 
 ### Nachgewiesene und mögliche Folgen
 
