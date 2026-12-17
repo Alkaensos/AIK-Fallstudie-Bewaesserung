@@ -25,6 +25,7 @@ Diese Dokumentation richtet sich an das **Verkaufsteam**, die **Leitung** und an
 | [Systembeschreibung](systembeschreibung.md) | Bestandteile und Kennungen, Wasserweg und Steuerung, geplante Läufe mit Wetterregel, bisheriges Zeitprogramm, Handbetrieb, Protokolle, Daten und Grenzen, offene Punkte |
 | [Vorfallbericht 01: Bewässerung nach Regen](berichte/vorfall-01.md) | Lauf um 18:00 Uhr am 20.10.2026 kurz nach Regen; Beobachtungen, Schlussfolgerungen, offene Fragen |
 | [Protokollauszug zum Vorfall 01](berichte/vorfall-01.md#protokollauszug-controller-c1) | die beiden Befehle von Controller (C1) an Ventil (V1) |
+| [Vorfallbericht 02: Trockenheit am frühen Nachmittag](berichte/vorfall-02.md) | manueller Lauf am 22.10.2026 trotz Wetterregel; Vergleich mit Vorfall 01, fehlende Messwerte |
 | [ADR-001: Wetterregel](entscheidungen/ADR-001.md) | warum die Wetterregel so gewählt wurde: Möglichkeiten, Entscheid, Begründung, Folgen und Grenzen |
 
 Berichte zu Vorfällen liegen im Ordner `berichte/`, technische Entscheide im Ordner `entscheidungen/`.

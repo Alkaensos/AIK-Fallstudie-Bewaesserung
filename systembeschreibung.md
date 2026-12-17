@@ -204,4 +204,5 @@ Die Quellen machen zu folgenden Punkten keine Angaben:
 | Dokument | Datum | Inhalt |
 | :------- | :---- | :----- |
 | [Vorfallbericht 01: Bewässerung nach Regen](berichte/vorfall-01.md) | 20.10.2026 | Automatischer Lauf um 18:00 Uhr kurz nach einem Regen; Beobachtungen, Protokollauszug, Schlussfolgerungen und offene Fragen |
+| [Vorfallbericht 02: Trockenheit am frühen Nachmittag](berichte/vorfall-02.md) | 22.10.2026 | Trockenheit zwischen den Terminen trotz Wetterregel; manueller Lauf 14:10–14:16 Uhr; Vergleich mit Vorfall 01, fehlende Messwerte |
 | [ADR-001: Wetterregel für die geplanten Läufe](entscheidungen/ADR-001.md) | gültig ab 21.10.2026 | geprüfte Möglichkeiten, gewählte Regel mit Begründung, Folgen und Grenzen |
