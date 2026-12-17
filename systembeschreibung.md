@@ -61,6 +61,38 @@ Die Bewässerung verfolgt zwei Ziele:
 - M1 liefert nur Angaben an C1. Er steuert kein Bauteil direkt.
 - Ein gesendeter Befehl zeigt nicht, ob an jeder Düse tatsächlich Wasser ausgetreten ist. Den Austritt kann das Team nur vor Ort bestätigen.
 
+### Systemdiagramm: Aufbau der Anlage
+
+```mermaid
+flowchart LR
+    M1["Wetterdienst (M1)"]
+    P([Verantwortliche Person])
+    subgraph A1["Anlage Aussenbereich (A1)"]
+        W1["Wasseranschluss (W1)"]
+        V1["Ventil (V1)"]
+        D1["Düsengruppe (D1)"]
+        C1["Controller (C1)<br/>Zeitprogramm, Wetterregel,<br/>Handtaste"]
+        GP[(Geräteprotokoll)]
+    end
+    T[Topfpflanzen in A1]
+    BJ[/Betriebsjournal/]
+
+    W1 ==>|Wasser| V1
+    V1 ==>|Wasser| D1
+    D1 ==>|Wasser aufs Substrat| T
+    C1 -->|öffnen / schliessen| V1
+    M1 -.->|"Regen beobachtet? (vergangene Stunde)<br/>Schauer vorhergesagt? (kommende Stunde)"| C1
+    P -->|Handtaste: Lauf beginnen / beenden| C1
+    C1 -.->|jeder Befehl: Datum, Uhrzeit, Betriebsart| GP
+    P -.->|Anlass und Beobachtung| BJ
+```
+
+**Legende:** `==>` dicker Pfeil = Wasser · `-->` normaler Pfeil = Steuerbefehl · `-.->` gestrichelter Pfeil = Information. Der Rahmen zeigt, was zur Anlage gehört. Wetterdienst, Person, Pflanzen und Betriebsjournal liegen ausserhalb.
+
+**Welche Frage beantwortet das Diagramm?** Woraus besteht die Anlage, und was fliesst zwischen den Bestandteilen: Wasser, Befehl oder Information?
+
+**Warum dieser Typ:** Ein Systemdiagramm zeigt Bestandteile, Systemgrenze und Schnittstellen. Gerade die drei Pfeilarten machen sichtbar, was im Regenvorfall wichtig war: Der Controller sendet nur einen **Befehl** an V1. Ob Wasser bei den Pflanzen ankommt, ist ein anderer Pfeil (Wasserweg), den das Geräteprotokoll nicht erfasst. Mit ADR-001 kam der Wetterdienst (M1) als neue **Information** von aussen dazu. Er steuert kein Bauteil, sondern liefert nur Angaben an C1.
+
 ## Automatik und Handbetrieb
 
 ### Geplante Läufe mit Wetterregel (ab 21. Oktober 2026)
@@ -78,6 +110,29 @@ Die geplanten Läufe finden weiterhin täglich um **06:00 und 18:00 Uhr für je 
 - Es gibt höchstens zwei automatische Läufe pro Tag. Ein verschobener Lauf ersetzt den geplanten Lauf.
 
 Begründung und geprüfte Alternativen: [ADR-001](entscheidungen/ADR-001.md)
+
+#### Flussdiagramm: Entscheid zum geplanten Lauf
+
+```mermaid
+flowchart TB
+    S(["Geplanter Termin<br/>06:00 oder 18:00"]) --> Q1[/Angaben von M1 abfragen/]
+    Q1 --> R1{"Regen in der vergangenen<br/>Stunde beobachtet?"}
+    R1 -->|Ja| AUS([Lauf fällt aus])
+    R1 -->|"Nein, fehlt oder ungültig"| R2{"Schauer für die kommende<br/>Stunde vorhergesagt?"}
+    R2 -->|"Nein, fehlt oder ungültig"| LAUF[V1 öffnen,<br/>nach 10 Minuten schliessen]
+    R2 -->|Ja| WARTE["60 Minuten warten<br/>(07:00 oder 19:00)"]
+    WARTE --> Q2[/Beobachtung von M1 abfragen/]
+    Q2 --> R3{"Regen in der vergangenen<br/>Stunde beobachtet?"}
+    R3 -->|Ja| AUS
+    R3 -->|"Nein, fehlt oder ungültig"| LAUF
+    LAUF --> ENDE([Lauf beendet])
+```
+
+**Welche Frage beantwortet das Diagramm?** Findet ein geplanter Lauf statt, fällt er aus oder wird er verschoben, und was gilt, wenn Angaben fehlen?
+
+**Warum dieser Typ:** Die Wetterregel ist eine Folge von Ja/Nein-Entscheidungen. Ein Flussdiagramm zeigt jeden möglichen Weg vom Termin bis zum Ergebnis. Am Regenvorfall vom 20. Oktober lässt sich das prüfen: Um 18:00 Uhr hatte es von 17:25 bis 17:45 Uhr geregnet. Meldet M1 diesen Regen als Beobachtung, führt der erste Ja-Pfeil direkt zu «Lauf fällt aus». Unter der alten Regel lief der Lauf trotzdem.
+
+**Was es zusätzlich zum Systemdiagramm zeigt:** Das Systemdiagramm zeigt, *woher* die Wetterangaben kommen. Das Flussdiagramm zeigt, *wie* C1 sie verwendet: Die Prognose führt nie direkt zum Ausfall, sondern höchstens zu einer einmaligen Verschiebung. Und fehlende oder ungültige Angaben führen immer auf den Weg «Lauf».
 
 ### Bisheriges Zeitprogramm (bis 20. Oktober 2026)
 
